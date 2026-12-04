@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rakeen Khan 78953 | Portfolio Project | Snazzy Crypto Wallet</title>
+    <meta name="description" content="Send, receive & exchange 100+ cryptocurrencies with ease. Secure storage combined with insurance protection.">
+
+    <!-- Preload large background image file below. -->
+
+
+
+    <!-- Link to Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Paste all CSS styles here -->
+    <style type="text/tailwindcss">
+        body h1, body h2,
+        section h2, section p { font-family: 'Outfit', sans-serif; }
+
+        /* ===== Hero (image background) ===== */
+
+        @layer components {
+
+            /* Layers, bottom to top:
+               1. image   2. tinted overlay   3. headings */
+
+            .hero {
+                @apply relative isolate flex w-full items-center overflow-hidden px-8 py-16 md:px-12 md:py-20;
+            }
+
+            .hero-content {
+                @apply relative z-30 w-full max-w-5xl;
+            }
+
+            .hero-centre {
+                text-align: center;
+            }
+
+            .hero-centre .hero-content {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-min-height {
+                @apply min-h-[480px] md:min-h-[85vh];
+            }
+
+            .hero h1 {
+                @apply font-sans text-5xl font-normal leading-[1.1] tracking-tight text-shadow-lg/30 md:text-7xl lg:text-8xl;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            /* Larger H1: add hero-h1-large */
+            .hero h1.hero-h1-large {
+                @apply text-7xl md:text-8xl lg:text-9xl;
+            }
+
+            .hero h2 {
+                @apply mt-8 font-sans text-2xl font-normal leading-snug text-shadow-lg/30 md:text-3xl lg:text-4xl;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            /* Larger H2: add hero-h2-large */
+            .hero h2.hero-h2-large {
+                @apply text-3xl md:text-4xl lg:text-5xl;
+            }
+
+            /* Image background */
+            .hero-image {
+                @apply absolute inset-0 z-0 bg-cover bg-center bg-no-repeat;
+                background-image: url("assets/img/crypto-wallet-hero-image.jpg");
+            }
+
+            /* Tinted overlay */
+            .hero-overlay {
+                @apply pointer-events-none absolute inset-0 z-20;
+            }
+
+        }
+
+        /* ===== One-column section ===== */
+
+        @layer components {
+
+            .one-col {
+                @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
+            }
+
+            /* Single column with a maximum width from md up.
+               text-lg sets the size of 1ch for the max widths
+               (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
+            .one-col-content {
+                @apply mx-auto w-full text-lg md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
+            }
+
+            .one-col-centre {
+                @apply text-center;
+            }
+
+            .one-col h2 {
+                @apply font-light tracking-tight;
+                @apply text-4xl md:text-5xl xl:text-6xl;
+                @apply leading-12 md:leading-tight;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            /* Larger heading: add one-col-large */
+            .one-col h2.one-col-large {
+                @apply text-5xl md:text-6xl xl:text-7xl;
+                @apply leading-13 md:leading-16 xl:leading-20;
+            }
+
+            .one-col p {
+                @apply mt-5 leading-relaxed;
+                @apply text-lg md:text-xl xl:text-2xl;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            /* Larger paragraphs: add one-col-large or one-col-x-large */
+            .one-col p.one-col-large {
+                @apply leading-normal text-xl md:text-2xl xl:text-3xl;
+            }
+
+            .one-col p.one-col-x-large {
+                @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
+            }
+
+            .one-col h2 + p {
+                @apply mt-3;
+            }
+
+            /* Image: fills the column and scales down */
+            .one-col-image {
+                @apply mt-6 block h-auto w-full;
+            }
+
+            .one-col-image + p {
+                @apply mt-6;
+            }
+
+            /* Whatever comes first starts at the top */
+            .one-col-content > :first-child {
+                @apply mt-0;
+            }
+
+            /* Link: underlined in both states; its colours are classes in the HTML.
+               Thickness and offset are in em, so they scale with the text. */
+            .one-col-link {
+                @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+            }
+
+            .one-col-link:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 2px;
+                border-radius: 2px;
+            }
+
+            /* Badge: a short label above the H2. Its shape, weight and
+               colours are classes in the HTML. */
+            .one-col-badge {
+                @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .one-col .one-col-badge + * {
+                @apply mt-0;
+            }
+
+            /* Buttons: links styled as buttons, after the text. Their style,
+               shape and colours are classes in the HTML. */
+            .one-col-buttons {
+                @apply mt-8 flex flex-wrap gap-4 md:gap-x-6;
+            }
+
+            .one-col-centre .one-col-buttons {
+                @apply justify-center;
+            }
+
+            .one-col-button {
+                @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+            }
+
+            /* Optional icon after the button text */
+            .one-col-button-icon {
+                @apply size-5 shrink-0 transition-transform duration-200;
+            }
+
+            /* Arrows nudge in their direction on hover */
+            .one-col-button:hover .one-col-icon-nudge-right {
+                @apply motion-safe:translate-x-0.75;
+            }
+
+            .one-col-button:hover .one-col-icon-nudge-up-right {
+                @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+            }
+
+        }
+
+        /* ===== Split section ===== */
+
+        @layer components {
+
+            .split {
+                @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
+            }
+
+            /* Two columns from lg (1024px): text and image side by side,
+               vertically centred. Below lg they stack, image first. */
+            .split-grid {
+                @apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+            }
+
+            /* Text column. In the HTML the text comes first (logical reading
+               order); CSS order controls where the image appears. */
+            .split-text {
+                @apply w-full text-lg;
+            }
+
+            .split-media {
+                @apply order-first lg:order-none;
+            }
+
+            /* "Image on left": add split-reverse to the section */
+            .split-reverse .split-media {
+                @apply lg:order-first;
+            }
+
+            .split h2 {
+                @apply text-3xl md:text-4xl font-normal leading-tight tracking-tight;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .split p {
+                @apply mt-5 leading-relaxed;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .split h2 + p {
+                @apply mt-3;
+            }
+
+            /* Whatever comes first starts at the top */
+            .split-text > :first-child {
+                @apply mt-0;
+            }
+
+            /* Image: fills its column at its natural 4:3 shape */
+            .split-image {
+                @apply block h-auto w-full;
+            }
+
+            /* "Image fills column": add split-fill to the section. The image
+               runs edge to edge and is cropped to fit (object-cover); the text
+               keeps its padding. On phones the image sits on top at 4:3. */
+            .split-fill {
+                @apply p-0 md:p-0;
+            }
+
+            .split-fill .split-grid {
+                @apply max-w-none items-stretch gap-0 lg:min-h-[480px] lg:gap-0;
+            }
+
+            .split-fill .split-text {
+                @apply max-w-xl self-center justify-self-center px-6 py-16 md:px-12 md:py-20 lg:px-16;
+            }
+
+            .split-fill .split-media {
+                @apply relative aspect-[4/3] lg:aspect-auto;
+            }
+
+            .split-fill .split-image {
+                @apply absolute inset-0 h-full w-full object-cover;
+            }
+
+            /* Link: underlined in both states; its colours are classes in the HTML.
+               Thickness and offset are in em, so they scale with the text. */
+            .split-link {
+                @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+            }
+
+            .split-link:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 2px;
+                border-radius: 2px;
+            }
+
+            /* Button: a link styled as a button; its shape and colours
+               are classes in the HTML. */
+            .split-buttons {
+                @apply mt-8 flex flex-wrap gap-4;
+            }
+
+            .split-button {
+                @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+            }
+
+            /* Optional icon after the button text */
+            .split-button-icon {
+                @apply size-5 shrink-0 transition-transform duration-200;
+            }
+
+            /* Arrows nudge in their direction on hover */
+            .split-button:hover .split-icon-nudge-right {
+                @apply motion-safe:translate-x-0.75;
+            }
+
+            .split-button:hover .split-icon-nudge-up-right {
+                @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+            }
+
+            /* Badge: a short label above the H2. Its shape, weight and
+               colours are classes in the HTML. */
+            .split-badge {
+                @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+                overflow-wrap: anywhere;
+                white-space: pre-wrap;
+            }
+
+            .split .split-badge + * {
+                @apply mt-0;
+            }
+
+        }
+
+        /* ===== Three-column section ===== */
+
+        @layer components {
+            .three-col {
+                @apply w-full px-8 py-12 lg:px-12 xl:py-16;
+            }
+
+            .three-col-grid {
+                @apply mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 md:grid-cols-3 md:gap-8;
+            }
+
+            .three-col-item {
+                @apply text-center;
+            }
+
+            .three-col-icon {
+                @apply mx-auto mb-5 size-12 text-blue-300;
+            }
+
+            .three-col h2 {
+                @apply text-2xl font-bold md:text-3xl;
+            }
+
+            .three-col p {
+                @apply mt-4 leading-relaxed;
+            }
+        }
+    </style>
+    <!-- End of CSS styles -->
+
+    
+    <!-- Paste Google Fonts below -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Paste hero block with <header> tag below-->
+    <!-- Hero -->
+    <header class="hero hero-centre hero-min-height">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-overlay bg-black opacity-40" aria-hidden="true"></div>
+        <div class="hero-content">
+            <h1 class="hero-h1-large text-white tracking-[-0.050em]">Snazzy Crypto Wallet</h1>
+            <h2 class="hero-h2-large text-white tracking-[-0.025em]">Send, receive & exchange 100+ cryptocurrencies with ease</h2>
+        </div>
+    </header>
+
+    <main>
+    <!-- Paste all sections below-->
+        <!-- One-column section -->
+        <section class="one-col one-col-centre bg-slate-700">
+            <div class="one-col-content">
+                <span class="one-col-badge rounded-md font-bold bg-slate-700 text-white">Our Mission</span>
+                <h2 class="text-white one-col-large">Crypto with Confidence</h2>
+                <p class="text-white one-col-large">Snazzy provides investors, from beginners to experts, with a comprehensive crypto trading experience, on a powerful yet user-friendly platform.</p>
+                <p class="text-white one-col-large">Join thousands of others who have already discovered smarter investing in multiple types of digital assets.</p>
+            </div>
+        </section>
+
+        <!-- Split section -->
+        <section class="split bg-slate-800">
+            <div class="split-grid">
+
+                <div class="split-text">
+                    <h2 class="text-white font-bold text-4xl md:text-5xl">Browser-based wallet</h2>
+                    <p class="text-white text-xl">Snazzy Wallet is a super-secure crypto wallet built directly into the browser. No extensions, no extra steps. That means less vulnerability to faked versions of an app, phishing, and theft.</p>
+                    <p class="text-white text-xl">Your cryptocurrency trades can easily be transferred to your Snazzy wallet at any time, for seamless usability of your digital assets.</p>
+                </div>
+
+                <div class="split-media">
+                    <img class="split-image" src="assets/img/wallet.jpg" alt="placeholder image" loading="lazy" decoding="async">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Split section -->
+        <section class="split split-reverse bg-slate-700">
+            <div class="split-grid">
+
+                <div class="split-text">
+                    <h2 class="text-white font-bold text-4xl md:text-5xl">Social trading platform</h2>
+                    <p class="text-white text-xl">Invest better, together, with our fast-growing social platform. Benefit by sharing strategies with thousands of users around the world.</p>
+                    <p class="text-white text-xl">Let our social trading platform introduce you to an online financial community which has already discovered smarter investing by automatically copying the leading traders in the market.</p>
+                </div>
+
+                <div class="split-media">
+                    <img class="split-image" src="assets/img/copy_trader.png" alt="placeholder image" loading="lazy" decoding="async">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Snazzy Academy -->
+        <section class="split split-reverse bg-slate-800">
+            <div class="split-grid">
+
+                <div class="split-text">
+                    <h2 class="text-white font-bold text-4xl md:text-5xl">Snazzy Academy</h2>
+                    <p class="text-white text-xl">At our online education centre you will find all the resources you need to learn how to be successful in crypto trading and investing.</p>
+                    <p class="text-white text-xl">What is cryptocurrency? How does it work? What is cryptocurrency mining? And why is cryptocurrency increasingly popular? All your questions answered.</p>
+                </div>
+
+                <div class="split-media">
+                    <iframe class="block aspect-video w-full" src="https://www.youtube.com/embed/K8qYdD1sC7w?start=53" title="Crypto.com Review - Full Beginners Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Three-column section -->
+        <section class="three-col bg-slate-700">
+            <h2 class="mb-10 text-center text-white">Trade with peace of mind</h2>
+            <div class="three-col-grid">
+                <article class="three-col-item text-white">
+                    <svg class="three-col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2>Secure Storage</h2>
+                    <p>We store the vast majority of the digital assets in secure offline storage.</p>
+                </article>
+                <article class="three-col-item text-white">
+                    <svg class="three-col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 12h8M12 8v8" stroke-linecap="round"/>
+                    </svg>
+                    <h2>Protected by Insurance</h2>
+                    <p>All USD cash balances are covered up to a maximum of $250,000.</p>
+                </article>
+                <article class="three-col-item text-white">
+                    <svg class="three-col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/>
+                    </svg>
+                    <h2>Multi-currency</h2>
+                    <p>We support a variety of the most popular digital currencies.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+
+</body>
+</html>
