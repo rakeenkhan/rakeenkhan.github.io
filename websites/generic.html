@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Save this file in your project-folder:
+
+        project-folder/
+        ├── index.html        ← this file
+        └── assets/
+            ├── img/          ← images:  src="assets/img/..."
+            └── videos/       ← videos:  src="assets/videos/..."
+
+        The sample images and videos in the generators load from lunevedy.com,
+        so they work wherever this file is saved. Paths to your own images and
+        videos start with assets/, so they only work when this file sits
+        directly inside your project-folder.
+    -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My page title</title>
+
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <!-- Preload the hero image so it appears as soon as possible -->
+    <link rel="preload" as="image" href="https://lunevedy.com/v2/assets/img/hero-image.jpg">
+
+    <!-- Tailwind CSS (include once per page) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!--
+        All the page's CSS goes in this one style element.
+        Paste each block type's CSS once, even if you use that block type several times.
+    -->
+    <style type="text/tailwindcss">
+
+        /* Paste CSS styles here */
+/* ===== Hero ===== */
+
+@layer components {
+
+    /* Layers, bottom to top:
+       1. image or poster   2. video   3. tinted overlay   4. headings */
+
+    .hero {
+        @apply relative isolate flex w-full items-center justify-center overflow-hidden px-6 py-16 md:px-12 md:py-20;
+    }
+
+    .hero-content {
+        @apply relative z-30 w-full max-w-5xl;
+    }
+
+    .hero-centre {
+        text-align: center;
+    }
+
+    .hero-centre .hero-content {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-min-height {
+        @apply min-h-[480px] md:min-h-[85vh];
+    }
+
+    .hero h1 {
+        @apply font-sans text-4xl font-normal leading-tight tracking-tight text-shadow-lg/30 md:text-6xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .hero h2 {
+        @apply mt-6 font-sans text-lg font-normal leading-relaxed text-shadow-lg/30 md:text-2xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Image background */
+    .hero-image {
+        @apply absolute inset-0 z-0 bg-cover bg-center bg-no-repeat;
+        background-image: url("https://lunevedy.com/v2/assets/img/hero-image.jpg");
+    }
+
+    /* Video background: the poster shows until the video plays */
+    .hero-poster {
+        @apply absolute inset-0 z-0 bg-cover bg-center bg-no-repeat;
+        background-image: url("https://lunevedy.com/v2/assets/videos/hero-poster.jpg");
+    }
+
+    .hero-video {
+        @apply pointer-events-none absolute inset-0 z-10 h-full w-full object-cover object-center opacity-0 transition-opacity duration-200 motion-reduce:transition-none;
+    }
+
+    .hero-video.is-playing {
+        @apply opacity-100;
+    }
+
+    /* Tinted overlay */
+    .hero-overlay {
+        @apply pointer-events-none absolute inset-0 z-20;
+    }
+
+    /* Badge: a short label above the H1. Its shape and colours
+       are classes in the HTML. */
+    .hero-badge {
+        @apply mb-6 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Buttons: links styled as buttons */
+    .hero-buttons {
+        @apply mt-10 flex flex-wrap gap-4 md:gap-x-6;
+    }
+
+    .hero-centre .hero-buttons {
+        @apply justify-center;
+    }
+
+    .hero-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    .hero-button-secondary {
+        @apply bg-transparent;
+    }
+
+    /* Optional icon after the button text */
+    .hero-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .hero-button:hover .hero-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .hero-button:hover .hero-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+    /* Text animations: the H2 and buttons start slightly after the H1. */
+
+    .hero-animate-from-bottom .hero-badge,
+    .hero-animate-from-bottom h1,
+    .hero-animate-from-bottom h2,
+    .hero-animate-from-bottom .hero-buttons {
+        animation: hero-from-bottom 0.8s ease-out both;
+    }
+
+    .hero-animate-from-left .hero-badge,
+    .hero-animate-from-left h1,
+    .hero-animate-from-left h2,
+    .hero-animate-from-left .hero-buttons {
+        animation: hero-from-left 0.8s ease-out both;
+    }
+
+    .hero-animate-from-right .hero-badge,
+    .hero-animate-from-right h1,
+    .hero-animate-from-right h2,
+    .hero-animate-from-right .hero-buttons {
+        animation: hero-from-right 0.8s ease-out both;
+    }
+
+    .hero-animate-fade .hero-badge,
+    .hero-animate-fade h1,
+    .hero-animate-fade h2,
+    .hero-animate-fade .hero-buttons {
+        animation: hero-fade 1s ease-out both;
+    }
+
+    .hero-animate-scale .hero-badge,
+    .hero-animate-scale h1,
+    .hero-animate-scale h2,
+    .hero-animate-scale .hero-buttons {
+        animation: hero-scale 0.8s ease-out both;
+    }
+
+    .hero[class*="hero-animate-"] h2 {
+        animation-delay: 0.15s;
+    }
+
+    .hero[class*="hero-animate-"] .hero-buttons {
+        animation-delay: 0.3s;
+    }
+
+    /* Respect visitors who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .hero .hero-badge,
+        .hero h1,
+        .hero h2,
+        .hero .hero-buttons {
+            animation: none !important;
+        }
+    }
+
+}
+
+@keyframes hero-from-bottom {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-from-left {
+    from { opacity: 0; transform: translateX(-2rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-from-right {
+    from { opacity: 0; transform: translateX(2rem); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes hero-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes hero-scale {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: none; }
+}
+/* ===== One-column section ===== */
+
+@layer components {
+
+    .one-col {
+        @apply w-full px-6 py-16 md:px-12 md:py-24;
+    }
+
+    /* Single column, at most 90ch wide (about 900px at 18px text)
+       from the md breakpoint. ch scales with the text size. */
+    .one-col-content {
+        @apply mx-auto w-full text-lg md:max-w-[90ch];
+    }
+
+    .one-col-centre {
+        @apply text-center;
+    }
+
+    .one-col h2 {
+        @apply text-3xl md:text-4xl font-normal leading-tight tracking-tight;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col p {
+        @apply mt-5 leading-relaxed;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col h2 + p {
+        @apply mt-3;
+    }
+
+    /* Image: fills the column and scales down */
+    .one-col-image {
+        @apply mt-6 block h-auto w-full;
+    }
+
+    .one-col-image + p {
+        @apply mt-6;
+    }
+
+    /* Whatever comes first starts at the top */
+    .one-col-content > :first-child {
+        @apply mt-0;
+    }
+
+    /* Link: underlined in both states; its colours are classes in the HTML.
+       Thickness and offset are in em, so they scale with the text. */
+    .one-col-link {
+        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+    }
+
+    .one-col-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+}
+
+
+    </style>
+    <!-- Rakeen Khan 78953 -->
+</head>
+
+<body>
+
+    <nav>
+        <!-- Navigation will go here later -->
+    </nav>
+
+    <!-- Hero -->
+<header class="hero hero-min-height">
+    <div class="hero-image" aria-hidden="true"></div>
+    <div class="hero-overlay bg-black opacity-40" aria-hidden="true"></div>
+    <div class="hero-content">
+        <h1 class="font-bold text-white tracking-[-0.050em]">Lorem ipsum dolor sit amet</h1>
+        <h2 class="text-white tracking-[-0.025em]">Consectetur adipiscing elit. Integer vitae libero ac risus egestas placerat.</h2>
+        <div class="hero-buttons">
+            <a href="#" class="hero-button rounded-lg bg-white text-slate-900 hover:bg-slate-200">Order now</a>
+            <a href="#" class="hero-button hero-button-secondary rounded-lg border-white text-white hover:border-slate-200 hover:text-slate-200">Learn more</a>
+        </div>
+    </div>
+</header>
+
+
+
+    <main>
+
+       <!-- One-column section -->
+<section class="one-col one-col-centre bg-white">
+    <div class="one-col-content">
+        <p class="text-black text-2xl">Leverage <a href="#" class="one-col-link text-blue-700 hover:text-blue-900">agile frameworks</a> to provide a robust synopsis for high-level overviews. Iterative approaches to corporate strategy foster collaborative thinking to further the overall value proposition. At the end of the day, going forward, a new paradigm that has evolved from Generation X is on the runway heading towards a streamlined cloud solution. User-generated content in real-time will have multiple touchpoints.</p>
+    </div>
+</section>
+
+
+
+    </main>
+
+    <footer>
+   <!-- Four-column section -->
+<section class="four-col bg-white">
+
+    <div class="four-col-intro">
+        <h2 class="text-black font-bold">Nice section heading</h2>
+        <p class="text-black">Leverage agile frameworks to provide a robust synopsis for high level overviews to foster collaborative thinking.</p>
+    </div>
+
+    <div class="four-col-grid">
+
+        <article class="four-col-card">
+            <img src="https://lunevedy.com/v2/assets/img/460x280-bakery.png" alt="Bakery shop window with loaves of bread on wooden shelves and a bicycle parked outside" width="460" height="280" loading="lazy" decoding="async">
+            <div class="four-col-card-body">
+                <h3 class="text-black font-bold">Lunevedy Cafe Bakery</h3>
+                <p class="text-black">Our friendly baristas are waiting to pour your favourite beverage. We use only expertly selected coffee beans and tea leaves.</p>
+            </div>
+        </article>
+
+        <article class="four-col-card">
+            <img src="https://lunevedy.com/v2/assets/img/460x280-fashion-yellow.png" alt="Smiling woman in sunglasses and a denim jacket against a bright yellow wall" width="460" height="280" loading="lazy" decoding="async">
+            <div class="four-col-card-body">
+                <h3 class="text-black font-bold">Lunevedy Fashion Store</h3>
+                <p class="text-black">Level up your look with our ever-changing selection of on-trend brands. We ship to almost everywhere in the world.</p>
+            </div>
+        </article>
+
+        <article class="four-col-card">
+            <img src="https://lunevedy.com/v2/assets/img/460x280-student.png" alt="Person working on a laptop at a wooden desk beside a window" width="460" height="280" loading="lazy" decoding="async">
+            <div class="four-col-card-body">
+                <h3 class="text-black font-bold">Learn JavaScript today</h3>
+                <p class="text-black">Supercharge your web design career with the Lunevedy: JavaScript for Beginners training course.</p>
+            </div>
+        </article>
+
+        <article class="four-col-card">
+            <img src="https://lunevedy.com/v2/assets/img/460x280-lisbon.jpg" alt="Blue-tiled Lisbon building with wrought-iron balconies and lit shopfronts at dusk" width="460" height="280" loading="lazy" decoding="async">
+            <div class="four-col-card-body">
+                <h3 class="text-black font-bold">Lunevedy Travel</h3>
+                <p class="text-black">Portugal&#39;s hilly, coastal capital city. Enjoy the pastel-coloured buildings, the cobbled streets, and the custard tarts.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+    </footer>
+
+</body>
+</html>
