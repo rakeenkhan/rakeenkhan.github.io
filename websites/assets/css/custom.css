@@ -1,0 +1,59 @@
+/* Rakeen Khan 78953 - custom.css
+   Colour palette for Home, Portfolio, Contact, Store and 404 pages.
+
+   Palette source: Happy Hues (happyhues.co) - the dark palette with an
+   orange button colour. Near-black background, white headlines, soft
+   grey-lilac paragraph text, an orange accent for buttons and links, and
+   a pink highlight. Orange on near-black gives strong contrast, so
+   buttons and links are easy to see and read.
+
+   These same hex values are used in each page's Tailwind theme
+   (--color-night-*, --color-accent-*, --color-mist-*, --color-tertiary-400). */
+
+:root {
+    /* Backgrounds */
+    --night-900: #0f0e17;   /* Happy Hues background: page, navbar, copyright bar */
+    --night-800: #1a1927;   /* slightly lighter: hero and footer */
+    --night-700: #2e2f3e;   /* Happy Hues sub headline: panels, form fields */
+
+    /* Accent (buttons, links, current page) */
+    --accent-100: #ffd9ae;
+    --accent-200: #ffa94d;
+    --accent-300: #ff8906;  /* Happy Hues button colour */
+    --accent-500: #e07700;  /* hover */
+
+    /* Text */
+    --mist-50: #fffffe;     /* Happy Hues headline */
+    --mist-200: #d6d7e3;
+    --mist-300: #a7a9be;    /* Happy Hues paragraph */
+
+    /* Highlights */
+    --tertiary-400: #e53170; /* Happy Hues tertiary */
+    --secondary-400: #f25f4c; /* Happy Hues secondary */
+    --plum-800: #441730;    /* dark pink-tinted end of the hero gradient (tertiary mixed into the background) */
+}
+
+/* Page-wide colour touches that go with the palette */
+html {
+    background-color: var(--night-900);
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background-color: var(--accent-300);
+    color: var(--night-900);
+}
+
+:focus-visible {
+    outline-color: var(--accent-300);
+}
+
+/* Browser form controls and scrollbars follow the dark theme */
+:root {
+    color-scheme: dark;
+    accent-color: var(--accent-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}

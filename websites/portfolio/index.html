@@ -1,16 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Rakeen Khan 78953 -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Rakeen Khan 78953 | Portfolio of Projects</title>
-	<meta name="description" content="Portfolio of Rakeen Khan, Computing Science student: HTML and CSS projects including a smoothie shop, crypto wallet, fashion and gallery pages.">
+	<meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
     
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon_io/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon_io/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/img/favicon_io/site.webmanifest">
+    <meta name="theme-color" content="#1a1927">
+
+    <!-- Google Fonts: Poppins (headings) and DM Sans (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/custom.css">
+
     <!-- Link to Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <style type="text/tailwindcss">
+    @theme {
+        --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+        --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+        --color-night-700: #2e2f3e;
+        --color-night-800: #1a1927;
+        --color-night-900: #0f0e17;
+        --color-accent-100: #ffd9ae;
+        --color-accent-200: #ffa94d;
+        --color-accent-300: #ff8906;
+        --color-accent-400: #ff9a2e;
+        --color-accent-500: #e07700;
+        --color-mist-50: #fffffe;
+        --color-mist-200: #d6d7e3;
+        --color-mist-300: #a7a9be;
+        --color-tertiary-400: #e53170;
+        --color-secondary-400: #f25f4c;
+        --color-plum-800: #441730;
+    }
+
+    /* Fonts: Poppins for headings, DM Sans for text */
+    body { font-family: var(--font-sans); }
+    h1, h2, h3, .site-footer-name, .site-footer-tagline { font-family: var(--font-display); }
+    h1, .site-footer-name { font-weight: 600; }
+    h2, h3 { font-weight: 500; }
+
 
         /* Paste all CSS styles here */
 
@@ -470,11 +511,6 @@
     <link href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" rel="stylesheet">
 
 
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon_io/apple-touch-icon.png">
-    <link rel="icon" href="../assets/img/favicon_io/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon_io/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon_io/favicon-16x16.png">
-    <!-- Rakeen Khan 78953 -->
 </head>
 
 <body>
@@ -483,28 +519,28 @@
      Copy JS too: the script opens and closes the menu on phones. -->
 <!-- aria-current="page" marks the link to the page you are on.
      On each page, move it to that page"s link. -->
-<nav class="site-nav bg-slate-900" aria-label="Main">
+<nav class="site-nav bg-night-900" aria-label="Main">
     <div class="site-nav-bar">
         <a href="../index.html" class="site-nav-logo"><img src="../assets/img/logo-white.png" alt="Rakeen Khan"></a>
-        <button type="button" class="site-nav-toggle text-slate-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
+        <button type="button" class="site-nav-toggle text-mist-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
             <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
             <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
-        <ul id="site-nav-menu" class="site-nav-menu bg-slate-900">
-            <li><a href="../index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">HOME</a></li>
-            <li><a aria-current="page" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300" href="index.html">PORTFOLIO</a></li>
-            <li><a href="../store/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">STORE</a></li>
-            <li><a href="../contact/index.html" class="site-nav-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-500">CONTACT</a></li>
+        <ul id="site-nav-menu" class="site-nav-menu bg-night-900">
+            <li><a href="../index.html" class="site-nav-link text-mist-300 hover:text-white aria-[current=page]:text-accent-300">HOME</a></li>
+            <li><a aria-current="page" class="site-nav-link text-mist-300 hover:text-white aria-[current=page]:text-accent-300" href="index.html">PORTFOLIO</a></li>
+            <li><a href="../store/index.html" class="site-nav-link text-mist-300 hover:text-white aria-[current=page]:text-accent-300">STORE</a></li>
+            <li><a href="../contact/index.html" class="site-nav-button rounded-lg bg-accent-300 text-night-900 hover:bg-accent-500">CONTACT</a></li>
         </ul>
     </div>
 </nav>
 
 
 <!-- Hero -->
-<header class="hero bg-sky-950">
+<header class="hero bg-night-800 bg-[linear-gradient(135deg,var(--color-night-900),45%,var(--color-night-700),100%,var(--color-plum-800))]">
     <div class="hero-content">
-        <h1 class="text-sky-300 tracking-[-0.050em]">Portfolio</h1>
-        <h2 class="text-slate-300 tracking-[-0.025em]">Below you can see a selection of my projects in frontend development and other information technology areas.</h2>
+        <h1 class="text-accent-300 tracking-[-0.050em]">Portfolio</h1>
+        <h2 class="text-mist-300 tracking-[-0.025em]">Below you can see a selection of my projects in frontend development and other information technology areas.</h2>
     </div>
 </header>
 
@@ -513,17 +549,17 @@
     <main>
 
 <!-- Three-column section -->
-<section class="three-col bg-slate-900">
+<section class="three-col bg-night-900">
 
     <div class="three-col-grid">
 
         <article class="three-col-card">
             <div class="three-col-image"><img src="../assets/img/project-crypto-wallet.jpg" alt="Crypto Wallet" loading="lazy" decoding="async"></div>
             <div class="three-col-card-body">
-                <h3 class="text-sky-200 font-normal">Crypto Wallet</h3>
-                <p class="text-slate-300">A dark-themed responsive single-page website for a fictitious crypto wallet.</p>
+                <h3 class="text-accent-200 font-normal">Crypto Wallet</h3>
+                <p class="text-mist-300">A dark-themed responsive single-page website for a fictitious crypto wallet.</p>
                 <div class="three-col-buttons">
-                    <a href="../../portfolio/crypto-wallet/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    <a href="../../portfolio/crypto-wallet/index.html" class="three-col-button rounded-full bg-accent-300 text-night-900 hover:bg-accent-200">
                         Learn more
                         <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
@@ -534,10 +570,10 @@
         <article class="three-col-card">
             <div class="three-col-image"><img src="../assets/img/project-fashion.jpg" alt="Snazzy Fashion" loading="lazy" decoding="async"></div>
             <div class="three-col-card-body">
-                <h3 class="text-sky-200 font-normal">Snazzy Fashion</h3>
-                <p class="text-slate-300">A web page for a fashion retailer with a background video that plays in a continuous loop.</p>
+                <h3 class="text-accent-200 font-normal">Snazzy Fashion</h3>
+                <p class="text-mist-300">A web page for a fashion retailer with a background video that plays in a continuous loop.</p>
                 <div class="three-col-buttons">
-                    <a href="../../portfolio/fashion/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    <a href="../../portfolio/fashion/index.html" class="three-col-button rounded-full bg-accent-300 text-night-900 hover:bg-accent-200">
                         Learn more
                         <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
@@ -548,10 +584,10 @@
         <article class="three-col-card">
             <div class="three-col-image"><img src="../assets/img/project-smoothie.jpg" alt="Smooth Smoothies" loading="lazy" decoding="async"></div>
             <div class="three-col-card-body">
-                <h3 class="text-sky-200 font-normal">Smooth Smoothies</h3>
-                <p class="text-slate-300">A multi-column, grid-based page layout and hero image with a tinted overlay.</p>
+                <h3 class="text-accent-200 font-normal">Smooth Smoothies</h3>
+                <p class="text-mist-300">A multi-column, grid-based page layout and hero image with a tinted overlay.</p>
                 <div class="three-col-buttons">
-                    <a href="../../portfolio/smoothies/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    <a href="../../portfolio/smoothies/index.html" class="three-col-button rounded-full bg-accent-300 text-night-900 hover:bg-accent-200">
                         Learn more
                         <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
@@ -562,10 +598,10 @@
         <article class="three-col-card">
             <div class="three-col-image"><img src="../assets/img/project-hero.png" alt="Hero Block Gallery" loading="lazy" decoding="async"></div>
             <div class="three-col-card-body">
-                <h3 class="text-sky-200 font-normal">Hero Block Gallery</h3>
-                <p class="text-slate-300">A gallery of hero block elements with split-screen layouts and duotone images.</p>
+                <h3 class="text-accent-200 font-normal">Hero Block Gallery</h3>
+                <p class="text-mist-300">A gallery of hero block elements with split-screen layouts and duotone images.</p>
                 <div class="three-col-buttons">
-                    <a href="../../portfolio/project-hero/index-1.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    <a href="../../portfolio/project-hero/index-1.html" class="three-col-button rounded-full bg-accent-300 text-night-900 hover:bg-accent-200">
                         Learn more
                         <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
@@ -576,10 +612,10 @@
         <article class="three-col-card">
             <div class="three-col-image"><img src="../assets/img/project-multi-col.png" alt="Multi-column Layouts" loading="lazy" decoding="async"></div>
             <div class="three-col-card-body">
-                <h3 class="text-sky-200 font-normal">Multi-column Layouts</h3>
-                <p class="text-slate-300">A gallery of multi-column, reponsive layout patterns for web design.</p>
+                <h3 class="text-accent-200 font-normal">Multi-column Layouts</h3>
+                <p class="text-mist-300">A gallery of multi-column, reponsive layout patterns for web design.</p>
                 <div class="three-col-buttons">
-                    <a href="../../portfolio/project-multi-column/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    <a href="../../portfolio/project-multi-column/index.html" class="three-col-button rounded-full bg-accent-300 text-night-900 hover:bg-accent-200">
                         Learn more
                         <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
@@ -590,10 +626,10 @@
         <article class="three-col-card">
             <div class="three-col-image"><img src="../assets/img/project-store.png" alt="Online Store" loading="lazy" decoding="async"></div>
             <div class="three-col-card-body">
-                <h3 class="text-sky-200 font-normal">Online Store</h3>
-                <p class="text-slate-300">An online store offering books on web development with affiliate links to Amazon.</p>
+                <h3 class="text-accent-200 font-normal">Online Store</h3>
+                <p class="text-mist-300">An online store offering books on web development with affiliate links to Amazon.</p>
                 <div class="three-col-buttons">
-                    <a href="../store/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    <a href="../store/index.html" class="three-col-button rounded-full bg-accent-300 text-night-900 hover:bg-accent-200">
                         Learn more
                         <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                     </a>
@@ -609,28 +645,28 @@
 
 <!-- Footer: replaces the empty <footer> in the starter page -->
 <footer class="site-footer">
-    <div class="site-footer-main bg-sky-950">
+    <div class="site-footer-main bg-night-800">
         <div class="site-footer-inner">
             <p class="site-footer-name text-white font-bold">Rakeen Khan</p>
-            <p class="site-footer-tagline text-slate-300 italic">Frontend Developer</p>
+            <p class="site-footer-tagline text-mist-300 italic">Frontend Developer</p>
             <nav class="site-footer-nav" aria-label="Footer">
                 <ul class="site-footer-links">
-                    <li><a href="../index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Home</a></li>
-                    <li><a class="site-footer-link text-sky-300 hover:text-sky-100" href="index.html">Portfolio</a></li>
-                    <li><a href="../store/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Store</a></li>
-                    <li><a href="../contact/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Contact</a></li>
+                    <li><a href="../index.html" class="site-footer-link text-accent-300 hover:text-accent-100">Home</a></li>
+                    <li><a class="site-footer-link text-accent-300 hover:text-accent-100" href="index.html">Portfolio</a></li>
+                    <li><a href="../store/index.html" class="site-footer-link text-accent-300 hover:text-accent-100">Store</a></li>
+                    <li><a href="../contact/index.html" class="site-footer-link text-accent-300 hover:text-accent-100">Contact</a></li>
 
-                    <li><a class="site-footer-link text-sky-300 hover:text-sky-100" href="../privacy.html">Legal &amp; Privacy</a></li>
+                    <li><a class="site-footer-link text-accent-300 hover:text-accent-100" href="../privacy.html">Legal &amp; Privacy</a></li>
                 </ul>
             </nav>
             <ul class="site-footer-social" aria-label="Social media">
-                <li><a href="https://www.linkedin.com/" aria-label="LinkedIn" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
-                <li><a href="https://github.com/rakeenkhan" aria-label="GitHub" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/" aria-label="LinkedIn" class="text-accent-300 hover:text-accent-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                <li><a href="https://github.com/rakeenkhan" aria-label="GitHub" class="text-accent-300 hover:text-accent-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
             </ul>
         </div>
     </div>
-    <div class="site-footer-bottom bg-slate-900">
-        <p class="text-slate-300">Copyright © 2026 Rakeen Khan. All rights reserved.</p>
+    <div class="site-footer-bottom bg-night-900">
+        <p class="text-mist-300">Copyright © 2026 Rakeen Khan. All rights reserved.</p>
     </div>
 </footer>
 
@@ -642,10 +678,10 @@
     window.cookieconsent.initialise({
         "palette": {
             "popup": {
-                "background": "#000"
+                "background": "#0f0e17"
             },
             "button": {
-                "background": "#f1d600"
+                "background": "#ff8906"
             }
         },
         "content": {
